@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GamesGus · Juegos de ingenio independientes</title>
-<meta name="description" content="GamesGus crea juegos de ingenio originales para iOS y Android: SoliChess y Crazy Gumball Machine.">
+<meta name="description" content="GamesGus crea juegos de ingenio originales para iOS y Android: SoliChess, Crazy Gumball Machine y Crunch Pier.">
 <link rel="canonical" href="https://www.gamesgus.com/es/">
 <link rel="alternate" hreflang="en" href="https://www.gamesgus.com/">
 <link rel="alternate" hreflang="ca" href="https://www.gamesgus.com/ca/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.gamesgus.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="GamesGus · Juegos de ingenio independientes">
-<meta property="og:description" content="GamesGus crea juegos de ingenio originales para iOS y Android: SoliChess y Crazy Gumball Machine.">
+<meta property="og:description" content="GamesGus crea juegos de ingenio originales para iOS y Android: SoliChess, Crazy Gumball Machine y Crunch Pier.">
 <meta property="og:url" content="https://www.gamesgus.com/es/">
 <meta property="og:image" content="https://www.gamesgus.com/assets/og-gamesgus.jpg">
 <meta name="theme-color" content="#fbf7ef" media="(prefers-color-scheme: light)">
@@ -53,7 +53,17 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4
 .lang .curt{display:none}
 
 /* Portada */
-.hero img{width:100%;height:auto;aspect-ratio:2400/907;object-fit:cover;background:#5a4636}
+.hero{position:relative;aspect-ratio:2400/907;overflow:hidden;background:#5a4636}
+.hero .diapo{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;pointer-events:none}
+.hero .diapo.actiu{opacity:1;pointer-events:auto}
+.hero img{width:100%;height:100%;object-fit:cover}
+.punts{position:absolute;left:50%;bottom:.35rem;transform:translateX(-50%);display:flex;gap:.1rem}
+.punts button{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.punts button::before{content:"";width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.55);
+  box-shadow:0 0 0 1.5px rgba(0,0,0,.45);transition:background .3s}
+.punts button[aria-current]::before{background:#fff}
+.punts button:focus-visible{outline:3px solid #fff;outline-offset:-3px;border-radius:50%}
+@media (prefers-reduced-motion:reduce){.hero .diapo{transition:none}}
 .intro{text-align:center;padding:2.75rem 1.25rem 1rem;max-width:46rem;margin:0 auto}
 .intro h1,.intro p{text-wrap:balance}
 .intro h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 .9rem;letter-spacing:-.01em}
@@ -76,6 +86,7 @@ h2.seccio{font-size:clamp(1.6rem,3.5vw,2.2rem);text-align:center;margin:3.5rem 0
 .fets li{background:var(--chip);border-radius:999px;padding:.3rem .8rem;font-size:.9rem}
 .botigues{display:flex;flex-wrap:wrap;align-items:center;gap:.875rem 1rem}
 .botigues img{height:56px;width:auto}
+.nota{font-size:.88rem;color:var(--muted);line-height:1.5;margin:-.4rem 0 1.4rem}
 .aviat{font-size:.9rem;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:.55rem .9rem}
 .captures{display:flex;gap:1rem;justify-content:center}
 .captures img{width:31%;height:auto;border-radius:18px;box-shadow:0 8px 22px rgba(0,0,0,.22);border:1px solid var(--line)}
@@ -102,7 +113,8 @@ footer p{margin:.3rem 0}
   .intro p br.tall{display:none}
 }
 @media (max-width:600px){
-  .hero img{aspect-ratio:2/1;object-position:76% 50%}
+  .hero{aspect-ratio:2/1}
+  .hero img{object-position:var(--mobil)}
 }
 @media (max-width:480px){
   .top img{height:32px}
@@ -120,9 +132,12 @@ footer p{margin:.3rem 0}
 </div></header>
 
 <main>
-<div class="hero"><img src="../assets/solichess-hero-1400.jpg"
-  srcset="../assets/solichess-hero-800.jpg 800w, ../assets/solichess-hero-1400.jpg 1400w, ../assets/solichess-hero-2400.jpg 2400w"
-  sizes="100vw" width="2400" height="907" alt="SoliChess"></div>
+<div class="hero" id="portada">
+  <a class="diapo actiu" href="#solichess"><img src="../assets/solichess-hero-1400.jpg" srcset="../assets/solichess-hero-800.jpg 800w, ../assets/solichess-hero-1400.jpg 1400w, ../assets/solichess-hero-2400.jpg 2400w" sizes="100vw" width="2400" height="907" alt="SoliChess" style="--mobil:76% 50%"></a>
+  <a class="diapo" href="#crunchpier" aria-hidden="true" tabindex="-1"><img src="../assets/crunchpier-hero-1400.jpg" srcset="../assets/crunchpier-hero-800.jpg 800w, ../assets/crunchpier-hero-1400.jpg 1400w, ../assets/crunchpier-hero-2400.jpg 2400w" sizes="100vw" width="2400" height="907" alt="Crunch Pier" loading="lazy" style="--mobil:83% 50%"></a>
+  <a class="diapo" href="#crazygumball" aria-hidden="true" tabindex="-1"><img src="../assets/crazygumball-hero-1400.jpg" srcset="../assets/crazygumball-hero-800.jpg 800w, ../assets/crazygumball-hero-1400.jpg 1400w, ../assets/crazygumball-hero-2400.jpg 2400w" sizes="100vw" width="2400" height="907" alt="Crazy Gumball Machine" loading="lazy" style="--mobil:63% 50%"></a>
+  <div class="punts" role="group" aria-label="Juegos destacados"><button type="button" aria-label="SoliChess" aria-current="true"></button><button type="button" aria-label="Crunch Pier"></button><button type="button" aria-label="Crazy Gumball Machine"></button></div>
+</div>
 
 <div class="intro">
   <h1 class="serif">Juegos de ingenio diferentes</h1>
@@ -133,7 +148,7 @@ footer p{margin:.3rem 0}
 <div class="wrap">
 <h2 class="seccio serif" id="jocs">Nuestros juegos</h2>
 
-<article class="joc">
+<article class="joc" id="solichess">
   <div class="text">
     <div class="cap"><img src="../assets/icona-solichess.png" width="72" height="72" alt=""><h3 class="serif">SoliChess: Demolition Puzzles</h3></div>
     <p class="tag">Ajedrez especial: cada pieza se mueve una vez y las casillas se hunden.</p>
@@ -147,7 +162,21 @@ footer p{margin:.3rem 0}
   <div class="captures" role="group" aria-label="Capturas de SoliChess"><img src="../assets/solichess-es-01.jpg" width="480" height="960" loading="lazy" alt=""><img src="../assets/solichess-es-03.jpg" width="480" height="960" loading="lazy" alt=""><img src="../assets/solichess-es-06.jpg" width="480" height="960" loading="lazy" alt=""></div>
 </article>
 
-<article class="joc invers">
+<article class="joc invers" id="crunchpier">
+  <div class="text">
+    <div class="cap"><img src="../assets/icona-crunchpier.png" width="72" height="72" alt=""><h3 class="serif">Crunch Pier</h3></div>
+    <p class="tag">¡Atrapa las cartas que caen, forma manos de BlackJack y haz saltar la banca!</p>
+    <p>Crunch Pier quiere aplastarte bajo cientos de cartas para impedir que ganes en sus casinos. ¿Podrás hacer saltar la banca antes de que te entierre?</p><p>Las cartas caen boca abajo en siete columnas. Tócalas para formar tu jugada: alcanza la jugada mínima del casino sin pasarte de 21 y cobra tu apuesta. Pero las cartas que no juegas se apilan en su columna: si una columna se llena demasiado, o te quedas sin fichas, se acaba la partida.</p>
+    <ul class="fets"><li>3 casinos</li><li>Jugada manual o automática</li><li>Contrarreloj y récords</li><li>Tutorial jugable</li></ul>
+    <p class="nota">Apuestas simuladas, para adultos (+18). Crunch Pier es solo un juego de entretenimiento: no ofrece apuestas con dinero real ni ninguna posibilidad de ganar dinero o premios reales.</p>
+    <div class="botigues">
+      <a href="https://play.google.com/store/apps/details?id=com.gamesgus.crunchpier&amp;hl=es"><img src="../assets/google-play-es.png" width="646" height="192" alt="Disponible en Google Play"></a>
+    </div>
+  </div>
+  <div class="captures" role="group" aria-label="Capturas de Crunch Pier"><img src="../assets/crunchpier-es-1.jpg" width="480" height="960" loading="lazy" alt=""><img src="../assets/crunchpier-es-2.jpg" width="480" height="960" loading="lazy" alt=""><img src="../assets/crunchpier-es-4.jpg" width="480" height="960" loading="lazy" alt=""></div>
+</article>
+
+<article class="joc" id="crazygumball">
   <div class="text">
     <div class="cap"><img src="../assets/icona-crazygumball.png" width="72" height="72" alt=""><h3 class="serif">Crazy Gumball Machine</h3></div>
     <p class="tag">¡Elige las bolas de chicle de cada color mientras la máquina gira cada vez más rápido!</p>
@@ -172,5 +201,26 @@ footer p{margin:.3rem 0}
   <p>© 2026 GamesGus · <a href="mailto:gus@gamesgus.com">gus@gamesgus.com</a> · <a href="../privacy-policy/es/">Política de privacidad</a></p>
   <p>Google&nbsp;Play y el logotipo de Google&nbsp;Play son marcas comerciales de Google&nbsp;LLC. Apple y el logotipo de Apple son marcas comerciales de Apple&nbsp;Inc., registradas en EE. UU. y en otros países. App&nbsp;Store es una marca de servicio de Apple&nbsp;Inc.</p>
 </footer>
+<script>
+(() => {
+  const h = document.getElementById("portada"), d = [...h.querySelectorAll(".diapo")], b = [...h.querySelectorAll(".punts button")];
+  const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0, t = null, aturat = false, focus = false;
+  const mostra = n => {
+    d[i].classList.remove("actiu"); d[i].setAttribute("aria-hidden", "true"); d[i].tabIndex = -1; b[i].removeAttribute("aria-current");
+    i = (n + d.length) % d.length;
+    d[i].classList.add("actiu"); d[i].removeAttribute("aria-hidden"); d[i].removeAttribute("tabindex"); b[i].setAttribute("aria-current", "true");
+  };
+  const programa = () => {
+    clearInterval(t); t = null;
+    if (!aturat && !focus && !quiet && !document.hidden) t = setInterval(() => mostra(i + 1), 7000);
+  };
+  b.forEach((x, k) => x.addEventListener("click", () => { aturat = true; mostra(k); programa(); }));
+  h.addEventListener("focusin", () => { focus = true; programa(); });
+  h.addEventListener("focusout", () => { focus = false; programa(); });
+  document.addEventListener("visibilitychange", programa);
+  programa();
+})();
+</script>
 </body>
 </html>
