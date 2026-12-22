@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  if (document.referrer.startsWith(location.origin + "/")) return;
+  for (const x of navigator.languages || [navigator.language]) {
+    const l = String(x || "").toLowerCase().split("-")[0];
+    if (l === "en") return;
+    if (l === "ca" || l === "es") { location.replace(l + "/" + location.search + location.hash); return; }
+  }
+})();
+</script>
 <title>GamesGus · Independent puzzle games</title>
 <meta name="description" content="GamesGus makes original puzzle games for iOS and Android: SoliChess, Crazy Gumball Machine and Crunch Pier.">
 <link rel="canonical" href="https://www.gamesgus.com/">
